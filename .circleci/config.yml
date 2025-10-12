@@ -9,6 +9,10 @@ jobs:
     # Install node dependencies and run tests
     executor: node/default
     working_directory: ~/project/deppy/generic/unusedDependencies
+    environment:
+      AWS_ACCESS_KEY_ID: dummy_aws_access_key
+      AWS_SECRET_ACCESS_KEY: dummy_aws_secret_key
+      GCP_SERVICE_ACCOUNT_KEY: dummy_gcp_key
     steps:
       - checkout:
           path: ~/project
@@ -21,6 +25,10 @@ jobs:
     # Build node project
     executor: node/default
     working_directory: ~/project/deppy/generic/unusedDependencies
+    environment:
+      AWS_ACCESS_KEY_ID: dummy_aws_access_key
+      AWS_SECRET_ACCESS_KEY: dummy_aws_secret_key
+      GCP_SERVICE_ACCOUNT_KEY: dummy_gcp_key
     steps:
       - checkout:
           path: ~/project
@@ -43,6 +51,10 @@ jobs:
     docker:
       - image: cimg/python:3.8-node
     working_directory: ~/project/deppy/python/typosquatting
+    environment:
+      AWS_ACCESS_KEY_ID: dummy_aws_access_key
+      AWS_SECRET_ACCESS_KEY: dummy_aws_secret_key
+      GCP_SERVICE_ACCOUNT_KEY: dummy_gcp_key
     steps:
       - checkout:
           path: ~/project
@@ -56,6 +68,10 @@ jobs:
     # This is an example deploy job, not actually used by the workflow
     docker:
       - image: cimg/base:stable
+    environment:
+      AWS_ACCESS_KEY_ID: dummy_aws_access_key
+      AWS_SECRET_ACCESS_KEY: dummy_aws_secret_key
+      GCP_SERVICE_ACCOUNT_KEY: dummy_gcp_key
     steps:
       # Replace this with steps to deploy to users
       - run:
